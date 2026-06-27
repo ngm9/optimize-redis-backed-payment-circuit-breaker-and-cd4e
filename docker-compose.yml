@@ -1,0 +1,21 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: utkrusht_redis
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - /root/task/data/redis:/data
+    command: ["redis-server", "--save", "60", "1", "--logfile", ""]
+
+  app:
+    image: utkrusht-fastapi-redis
+    build:
+      context: /root/task
+      dockerfile: Dockerfile
+    container_name: utkrusht_app
+    depends_on:
+      - redis
+    ports:
+      - "8000:8000"
+    working_dir: /root/task
